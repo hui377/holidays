@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📅 2026假期倒计时 · 分享版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f2f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .poster {
+            max-width: 800px;
+            width: 100%;
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 32px 24px;
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0e9e2;
+        }
+
+        .header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #2c3e4f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header h1 .badge {
+            background: #e8e0d8;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #4a5f73;
+        }
+        .date-tag {
+            background: #eae3db;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #3f5468;
+            font-size: 1rem;
+        }
+
+        /* 放大卡片 - 清明 */
+        .featured-card {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 30px 24px;
+            margin-bottom: 32px;
+            border: 1px solid #e2dad2;
+            box-shadow: 0 8px 20px -12px rgba(0,0,0,0.08);
+        }
+        .featured-label {
+            display: inline-block;
+            background: #d3e2d9;
+            color: #1f3b34;
+            font-size: 0.9rem;
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-bottom: 16px;
+        }
+        .festival-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .festival-main .emoji {
+            font-size: 3.5rem;
+        }
+        .festival-main .name {
+            font-size: 2.5rem;
+            font-weight: 450;
+            color: #1a3b4f;
+        }
+        .date-note {
+            color: #5c6f82;
+            font-size: 1.1rem;
+            background: #f3efe9;
+            padding: 6px 18px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+        
+        /* 大时钟 */
+        .big-clock {
+            background: #f1ebe5;
+            border-radius: 60px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .clock-item {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .clock-item .num {
+            font-size: 2.8rem;
+            font-weight: 550;
+            color: #1f4a5c;
+            font-feature-settings: "tnum";
+            min-width: 2.2rem;
+            text-align: center;
+        }
+        .clock-item .unit {
+            font-size: 0.9rem;
+            color: #62778b;
+        }
+
+        /* 网格卡片 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 20px 16px;
+            border: 1px solid #ece3db;
+        }
+        .card .festival {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #314d5c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .card .date {
+            color: #6f859a;
+            font-size: 0.9rem;
+            background: #f2ece6;
+            padding: 4px 12px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 8px 0;
+        }
+        .card .days {
+            font-size: 2rem;
+            font-weight: 450;
+            color: #174450;
+            background: #ebf4ed;
+            border-radius: 40px;
+            padding: 12px 0;
+            text-align: center;
+            margin: 10px 0 4px;
+        }
+
+        /* 分享区域 */
+        .share-section {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .share-btn {
+            flex: 1;
+            min-width: 140px;
+            background: #d3e2d9;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1f3b34;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #b8cfc0;
+        }
+        .share-btn:hover {
+            background: #c2d4c8;
+        }
+        .share-btn.copy-btn {
+            background: #e8e0d8;
+            color: #3f5468;
+            border-color: #d0c5bb;
+        }
+        .copy-tip {
+            color: #62778b;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 12px;
+        }
+        .footer {
+            margin-top: 30px;
+            color: #8e9fb1;
+            font-size: 0.9rem;
+            text-align: center;
+            border-top: 1px dashed #d9cec2;
+            padding-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                ⏳ 假期倒数
+                <span class="badge">2026</span>
+            </h1>
+            <div class="date-tag" id="currentDate"></div>
+        </div>
+
+        <!-- 清明放大卡片 -->
+        <div class="featured-card">
+            <div class="featured-label">🌱 下一个假期</div>
+            <div class="festival-main">
+                <span class="emoji">🌿</span>
+                <span class="name">清明节</span>
+                <span class="date-note">4.4–4.6 · 3天</span>
+            </div>
+            <!-- 动态大时钟 -->
+            <div class="big-clock" id="bigClock">
+                <div class="clock-item"><span class="num" id="days">00</span><span class="unit">天</span></div>
+                <div class="clock-item"><span class="num" id="hours">00</span><span class="unit">时</span></div>
+                <div class="clock-item"><span class="num" id="minutes">00</span><span class="unit">分</span></div>
+                <div class="clock-item"><span class="num" id="seconds">00</span><span class="unit">秒</span></div>
+            </div>
+        </div>
+
+        <!-- 其他节日网格 -->
+        <div class="grid" id="holidayGrid"></div>
+
+        <!-- 分享按钮区 -->
+        <div class="share-section">
+            <button class="share-btn" id="shareBtn">
+                <span>📤</span> 分享给朋友
+            </button>
+            <button class="share-btn copy-btn" id="copyBtn">
+                <span>📋</span> 复制链接
+            </button>
+        </div>
+        <div class="copy-tip" id="copyTip" style="display: none;">✅ 链接已复制！</div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            ⚡ 实时更新 · 点分享按钮一键转发
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 显示当前日期
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            const weekday = weekdays[today.getDay()];
+            document.getElementById('currentDate').innerText = `📍 ${year}.${month}.${day} ${weekday}`;
+
+            // 清明目标日期
+            const qingmingDate = new Date("2026-04-04T00:00:00+08:00");
+
+            // 其他节日数据
+            const holidays = [
+                { name: "劳动节", emoji: "⚒️", date: "2026-05-01", days: 3, note: "5.1-5.3" },
+                { name: "端午节", emoji: "🐉", date: "2026-06-19", days: 3, note: "6.19-6.21" },
+                { name: "中秋·国庆", emoji: "🌕", date: "2026-10-01", days: 8, note: "10.1-10.8" },
+                { name: "2027元旦", emoji: "✨", date: "2027-01-01", days: 3, note: "1.1-1.3" },
+                { name: "春节", emoji: "🧧", date: "2027-02-06", days: 7, note: "除夕2.5" }
+            ];
+
+            // 更新清明时钟
+            function updateQingming() {
+                const now = new Date();
+                const diff = qingmingDate - now;
+                
+                if (diff <= 0) {
+                    document.getElementById('days').innerText = '00';
+                    document.getElementById('hours').innerText = '00';
+                    document.getElementById('minutes').innerText = '00';
+                    document.getElementById('seconds').innerText = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+
+                document.getElementById('days').innerText = days.toString().padStart(2, '0');
+                document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = mins.toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = secs.toString().padStart(2, '0');
+            }
+
+            // 更新其他节日网格
+            function updateGrid() {
+                const now = new Date();
+                const grid = document.getElementById('holidayGrid');
+                let html = '';
+
+                holidays.forEach(h => {
+                    const target = new Date(h.date + "T00:00:00+08:00");
+                    const diffDays = Math.floor((target - now) / 86400000);
+                    
+                    html += `
+                        <div class="card">
+                            <div class="festival">
+                                <span>${h.emoji}</span> ${h.name}
+                            </div>
+                            <div class="date">${h.note}</div>
+                            <div class="days">${diffDays > 0 ? diffDays : 0} 天</div>
+                            <div style="color:#8099ae; font-size:0.8rem; margin-top:8px;">距 ${h.date}</div>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = html;
+            }
+
+            // 每秒更新
+            updateQingming();
+            updateGrid();
+            setInterval(() => {
+                updateQingming();
+                updateGrid();
+            }, 1000);
+
+            // ---------- 分享功能 ----------
+            const shareBtn = document.getElementById('shareBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const copyTip = document.getElementById('copyTip');
+            const pageUrl = window.location.href;
+
+            // 分享按钮
+            shareBtn.addEventListener('click', async () => {
+                const shareData = {
+                    title: '2026假期倒计时',
+                    text: `距离清明还有 ${document.getElementById('days').innerText} 天！快来看看全部假期 👇`,
+                    url: pageUrl,
+                };
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                        console.log('分享成功');
+                    } catch (err) {
+                        if (err.name !== 'AbortError') {
+                            alert('分享取消或失败，你可以试试复制链接');
+                        }
+                    }
+                } else {
+                    // 不支持原生分享，降级到复制链接
+                    copyLink();
+                }
+            });
+
+            // 复制链接按钮
+            copyBtn.addEventListener('click', copyLink);
+
+            function copyLink() {
+                navigator.clipboard.writeText(pageUrl).then(() => {
+                    copyTip.style.display = 'block';
+                    setTimeout(() => {
+                        copyTip.style.display = 'none';
+                    }, 2000);
+                }).catch(() => {
+                    alert('复制失败，请手动复制链接');
+                });
+            }
+
+            // 如果是微信内置浏览器，也可以尝试调起微信分享（但需要微信JS-SDK，这里不做复杂接入）
+            // 有原生分享就用原生，没有就复制链接，已经很友好
+        })();
+    </script>
+</body>
+</html>
